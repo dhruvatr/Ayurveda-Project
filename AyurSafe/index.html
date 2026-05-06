@@ -1,0 +1,217 @@
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #dcedc1, #a5d6a7);
+}
+
+/* TITLE */
+h1 {
+    margin-top: 30px;
+    color: #1b5e20;
+    font-size: 40px;
+}
+
+/* SUBTEXT */
+p {
+    margin: 10px;
+    color: #2e7d32;
+}
+
+/* INPUT */
+input {
+    padding: 12px;
+    width: 260px;
+    margin: 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    background: linear-gradient(to right, #43a047, #66bb6a);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* POPUP */
+#popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* POPUP BOX */
+#popupContent {
+    background: white;
+    width: 380px;
+    margin: 8% auto;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: popupFade 0.3s ease;
+}
+
+/* CLOSE BUTTON */
+#closeBtn {
+    float: right;
+    cursor: pointer;
+    font-size: 22px;
+    color: #1b5e20;
+}
+
+/* RESULT */
+#result h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+#result p {
+    margin: 6px 0;
+    padding-left: 8px;
+    border-left: 3px solid #66bb6a;
+}
+
+/* ANIMATION */
+@keyframes popupFade {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+<body>
+
+<h1>🌿 AyurSafe</h1>
+<p>Enter Disease to Get Remedies</p>
+
+<input type="text" id="disease" placeholder="Enter disease (e.g. jaundice)">
+<br>
+<button onclick="getRemedy()">Get Remedy</button>
+
+<!-- POPUP -->
+<div id="popup">
+    <div id="popupContent">
+        <span id="closeBtn" onclick="closePopup()">✖</span>
+        <div id="result"></div>
+    </div>
+</div>
+
+<script>
+
+function getRemedy() {
+
+    let disease = document.getElementById("disease").value.toLowerCase().trim();
+
+    let remedies = {
+
+    "cold": ["Tulsi Tea", "Ginger Honey", "Steam Inhalation"],
+    "cough": ["Honey with Ginger", "Black Pepper Milk", "Tulsi Tea"],
+    "fever": ["Tulsi Tea", "Coriander Water", "Turmeric Milk"],
+    "headache": ["Ginger Tea", "Turmeric Milk", "Peppermint Oil"],
+    "migraine": ["Brahmi", "Peppermint Oil", "Meditation"],
+    "digestion": ["Ginger", "Jeera Water", "Amla"],
+    "acidity": ["Cold Milk", "Fennel Seeds", "Aloe Vera Juice"],
+    "constipation": ["Warm Water", "Triphala", "Papaya"],
+    "diarrhea": ["Buttermilk", "Banana", "Pomegranate Juice"],
+    "bloating": ["Ajwain", "Ginger Tea", "Jeera Water"],
+    
+    "stress": ["Ashwagandha", "Meditation", "Tulsi Tea"],
+    "anxiety": ["Brahmi", "Ashwagandha", "Deep Breathing"],
+    "insomnia": ["Warm Milk", "Ashwagandha", "Meditation"],
+    
+    "immunity": ["Amla", "Turmeric Milk", "Tulsi"],
+    "fatigue": ["Ashwagandha", "Dates", "Milk"],
+    
+    "diabetes": ["Fenugreek Seeds", "Bitter Gourd Juice", "Amla"],
+    "high bp": ["Garlic", "Arjuna Bark", "Amla Juice"],
+    
+    "skin problems": ["Neem", "Aloe Vera", "Turmeric Paste"],
+    "acne": ["Neem Paste", "Turmeric", "Aloe Vera"],
+    "pimples": ["Neem Leaves Paste", "Aloe Vera", "Turmeric"],
+    "eczema": ["Coconut Oil", "Neem Oil", "Aloe Vera"],
+    "psoriasis": ["Aloe Vera", "Turmeric", "Neem Oil"],
+    "dry skin": ["Coconut Oil", "Almond Oil", "Aloe Vera"],
+    "oily skin": ["Multani Mitti", "Rose Water", "Neem Paste"],
+    "skin allergy": ["Neem", "Turmeric", "Aloe Vera"],
+    "rashes": ["Aloe Vera", "Coconut Oil", "Neem Paste"],
+    "dark spots": ["Lemon Juice", "Aloe Vera", "Turmeric"],
+    "sunburn": ["Aloe Vera Gel", "Coconut Oil", "Cucumber Juice"],
+    "itching": ["Neem Water Bath", "Coconut Oil", "Aloe Vera"],
+    "wrinkles": ["Aloe Vera", "Almond Oil", "Honey"],
+    "dandruff": ["Neem Oil", "Aloe Vera", "Lemon"],
+    "blackheads": ["Steam", "Multani Mitti", "Honey"],
+    "whiteheads": ["Aloe Vera", "Rose Water", "Neem Paste"],
+    "pigmentation": ["Aloe Vera", "Turmeric", "Sandalwood"],
+    "skin tan": ["Curd", "Lemon Juice", "Aloe Vera"],
+    
+    "hair fall": ["Amla Oil", "Bhringraj Oil", "Onion Juice"],
+    
+    "joint pain": ["Turmeric Milk", "Ginger", "Eucalyptus Oil"],
+    "back pain": ["Hot Oil Massage", "Turmeric Milk", "Yoga"],
+    
+    "weight loss": ["Lemon Honey Water", "Green Tea", "Triphala"],
+    "weight gain": ["Milk", "Dates", "Ashwagandha"],
+    
+    "jaundice": ["Amla Juice", "Coconut Water", "Turmeric (small amount)"]
+
+};
+
+    let output = "";
+
+    if (!remedies[disease]) {
+        output = "❌ Disease not found";
+    } else {
+        output = "<h3>Remedies for " + disease + "</h3>";
+
+        remedies[disease].forEach(function(item) {
+            output += "<p>• " + item + "</p>";
+        });
+    }
+
+    document.getElementById("result").innerHTML = output;
+
+    // SHOW POPUP
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

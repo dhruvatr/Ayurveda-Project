@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VedaPulse | Ayurvedic Wellness</title>
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif; /* Classic look */
+        }
+
+        body {
+            /* Nature-inspired gradient */
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2d3436;
+        }
+
+        /* MAIN CARD */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1 {
+            color: #2d5a27;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #636e72;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        /* INPUT STYLING */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 2px solid #e0e0e0;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #96e6a1;
+            box-shadow: 0 0 10px rgba(150, 230, 161, 0.3);
+        }
+
+        /* BUTTON STYLING */
+        button {
+            background: #2d5a27;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #1e3d1a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* POPUP MODAL */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #popupContent {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        #closeBtn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* TYPOGRAPHY IN POPUP */
+        #result h3 { color: #2d5a27; margin-bottom: 10px; }
+        #result p { color: #444; font-size: 15px; margin: 5px 0; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>VedaPulse</h1>
+        <p>Discover your Dosha and natural remedies.</p>
+        
+        <div class="input-group">
+            <input type="text" id="userInput" placeholder="Enter your health concern...">
+        </div>
+        
+        <button onclick="showConsultation()">Get Consultation</button>
+    </div>
+
+    <div id="popup">
+        <div id="popupContent">
+            <span id="closeBtn" onclick="closePopup()">&times;</span>
+            <div id="result">
+                <h3>Ayurvedic Insight</h3>
+                <p id="dynamicText">We are analyzing your profile...</p>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                <p><small>🌿 Consult a Vaidya for professional advice.</small></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showConsultation() {
+            const input = document.getElementById('userInput').value;
+            const popup = document.getElementById('popup');
+            const text = document.getElementById('dynamicText');
+
+            if (input.trim() === "") {
+                alert("Please enter a concern first!");
+                return;
+            }
+
+            // Simple logic for a personalized feel
+            text.innerText = `You mentioned: "${input}". Based on Ayurveda, we recommend focusing on balancing your internal energy with herbal infusions and mindful breathing.`;
+            
+            popup.style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+
+        // Close when clicking outside the box
+        window.onclick = function(event) {
+            const popup = document.getElementById('popup');
+            if (event.target == popup) {
+                closePopup();
+            }
+        }
+    </script>
+</body>
+</html>
